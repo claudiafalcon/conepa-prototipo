@@ -1,0 +1,505 @@
+<title>CONEPA Sourcing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: app de comprador, una columna en el celular, navegación inferior; en escritorio, barra superior y ancho máximo 960px */
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#14202C; --muted:#5B6878; --line:#DDE3EA;
+  --accent:#2747A0; --accent-ink:#FFFFFF; --accent-soft:#E6ECFA;
+  --gold:#C98A0B; --gold-soft:#FBF0D6;
+  --ok:#1E7A4C; --ok-soft:#E1F3EA; --warn:#A8620A; --warn-soft:#FCEBD3; --bad:#B3261E; --bad-soft:#FBE2E0;
+  --hero-bg:#1B2E66; --hero-ink:#FFFFFF;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E141B; --surface:#17202A; --ink:#E8EDF3; --muted:#9AA7B6; --line:#2A3542;
+  --accent:#8EA8F0; --accent-ink:#0E141B; --accent-soft:#1E2A47;
+  --gold:#E9B44C; --gold-soft:#3A2E12;
+  --ok:#5CC892; --ok-soft:#14302A; --warn:#F0A957; --warn-soft:#3A2814; --bad:#F2867E; --bad-soft:#3D1C1A; --hero-bg:#1F3270; --hero-ink:#FFFFFF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E141B; --surface:#17202A; --ink:#E8EDF3; --muted:#9AA7B6; --line:#2A3542;
+  --accent:#8EA8F0; --accent-ink:#0E141B; --accent-soft:#1E2A47;
+  --gold:#E9B44C; --gold-soft:#3A2E12;
+  --ok:#5CC892; --ok-soft:#14302A; --warn:#F0A957; --warn-soft:#3A2814; --bad:#F2867E; --bad-soft:#3D1C1A; --hero-bg:#1F3270; --hero-ink:#FFFFFF; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:1.6rem;font-weight:800}
+h2{font-size:1.2rem;font-weight:800}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.25rem;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.brand svg{width:34px;height:24px;color:var(--ink)}
+.brand small{display:block;font-family:var(--f-body);font-weight:500;font-size:.68rem;letter-spacing:.02em;color:var(--muted);line-height:1.1}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid var(--gold);opacity:.18}
+.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);color:var(--hero-ink);position:relative}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:56ch;opacity:.88;position:relative}
+.hero .eyebrow{color:var(--hero-ink);opacity:.75}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.hero-stats b{display:block;white-space:nowrap;font-family:var(--f-display);font-size:clamp(1.05rem,4.6vw,1.35rem);color:var(--gold)}
+.hero-stats span{font-size:.75rem;opacity:.85;line-height:1.3;display:block}
+.hero-stats small{font-size:.65rem;opacity:.6}
+.seal{position:absolute;right:10px;top:10px;color:var(--sealc);width:58px;height:58px;border-radius:50%;border:1.5px dashed currentColor;display:grid;place-items:center;text-align:center;font-family:var(--f-body);font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;transform:rotate(-8deg);font-weight:600;padding:4px}
+.seal b{display:block;font-size:.62rem;letter-spacing:.04em}
+.brandfoot{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--muted);font-size:.8rem;padding-top:8px;text-align:center;flex-wrap:wrap}
+.brandfoot svg{width:26px;height:18px;color:var(--ink)}
+.buyer{margin-left:auto;font-size:.8rem;color:var(--muted);text-align:right}
+.synth{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;background:var(--gold-soft);color:var(--warn);padding:2px 8px;border-radius:99px;font-weight:600}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:6px}
+nav.tabs a.on{background:var(--accent-soft);color:var(--accent)}
+nav.tabs .step{font-family:var(--f-mono);font-size:.75rem;opacity:.7}
+.badge{background:var(--accent);color:var(--accent-ink);border-radius:99px;font-size:.7rem;padding:0 6px;min-width:18px;text-align:center}
+@media (max-width:720px){
+  .top nav.tabs{display:none}
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  nav.bottom a{flex-direction:column;gap:0;font-size:.7rem;padding:8px 2px;border-radius:0;justify-content:center;text-align:center}
+  main{padding-bottom:90px!important}
+}
+@media (min-width:721px){nav.bottom{display:none}}
+main{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);max-width:62ch}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:99px;cursor:pointer;font-weight:500;font-size:.88rem}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=number]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:6px 10px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card .sup{font-size:.82rem;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:.88rem}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.r-bajo{background:var(--ok-soft);color:var(--ok)} .r-medio{background:var(--warn-soft);color:var(--warn)} .r-alto{background:var(--bad-soft);color:var(--bad)}
+.v{background:var(--accent-soft);color:var(--accent)}
+.cert-y{background:var(--ok-soft);color:var(--ok)} .cert-n{background:var(--bad-soft);color:var(--bad)}
+.pimg{position:relative;width:100%;height:150px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pimg svg.ill{height:88%;width:auto;max-width:70%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.pimg .tag{position:absolute;left:10px;bottom:8px;font-family:var(--f-display);font-weight:600;font-size:.78rem;color:var(--sealc);background:rgba(255,255,255,.7);padding:2px 8px;border-radius:99px}
+.sw-cafe{background:radial-gradient(circle at 50% 60%,#F6EDE1,#E6D3BC);--sealc:#5B3A24} .sw-denim{background:radial-gradient(circle at 50% 60%,#EAF0F8,#CFDBEC);--sealc:#1E3A6E} .sw-fajas{background:radial-gradient(circle at 50% 60%,#FBEFEF,#EDD3D4);--sealc:#8C4A55}
+.thumb{display:block;width:84px;height:64px;border-radius:8px;margin-bottom:6px}
+.thumb.pimg svg.ill{height:90%}
+.cq-head{display:flex;gap:14px;align-items:center}
+.cq-head .pimg{width:110px;height:96px;flex:none}
+.cardfoot{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--f-display);font-weight:600;font-size:.85rem;vertical-align:bottom;white-space:normal;min-width:130px}
+td.best{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.field > *:last-child{color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.opt input{margin-top:4px}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt small{display:block;color:var(--muted)}
+.bars{display:flex;height:16px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bars span{display:block;height:100%}
+.legend{display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.legend div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;padding:3px 0}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+.legend .tot{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:600}
+.big{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.note{font-size:.82rem;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--ink);border-left:3px solid var(--warn)}
+.note.info{background:var(--accent-soft);border-left-color:var(--accent)}
+.note.ok{background:var(--ok-soft);border-left-color:var(--ok)}
+.note.bad{background:var(--bad-soft);border-left-color:var(--bad)}
+.docs{display:flex;flex-direction:column}
+.doc{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.doc:last-child{border-bottom:0}
+.doc small{color:var(--muted);display:block}
+.dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700;margin-top:2px}
+.dot.y{background:var(--ok);color:var(--surface)} .dot.n{background:var(--warn);color:var(--surface)} .dot.x{background:var(--bad);color:var(--surface)}
+.tl{display:flex;flex-direction:column;position:relative}
+.tl .st{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.tl .st::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.tl .st:last-child::before{display:none}
+.tl .st.done::before{background:var(--ok)}
+.tl .mk{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:.75rem;font-weight:700;font-family:var(--f-mono);z-index:1}
+.tl .done .mk{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.tl .now .mk{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tl .alert .mk{border-color:var(--bad);color:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
+.tl .body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tl .meta{font-size:.8rem;color:var(--muted)}
+.tl .tip{font-size:.85rem;background:var(--bg);border-radius:8px;padding:8px 10px;display:none}
+.tl .now .tip,.tl .alert .tip{display:block}
+.toggle{display:flex;align-items:center;gap:8px;font-size:.88rem;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.card,.chip,.opt{transition:border-color .15s,background .15s}}
+</style>
+
+<header class="top"><div class="top-in">
+  <div class="brand" id="brand"></div>
+  <nav class="tabs" id="tabsTop"></nav>
+  <div class="buyer"><span class="synth">Datos sintéticos</span><br>Boutique Alma · Guadalajara</div>
+</div></header>
+
+<main id="app"></main>
+<nav class="tabs bottom" id="tabsBottom"></nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===== Supuestos (sintéticos, ilustrativos) ===== */
+const TC = 18.40; // MXN por USD
+const P = [
+ {id:'c1',cat:'cafe',name:'Café de altura Huila, tostado en grano 500 g',sup:'Tostadores Montaña Azul',city:'Pitalito, Huila',usd:6.80,kg:0.55,moq:100,lead:7,risk:'bajo',why:'14 de 14 pedidos entregados a tiempo; tuesta bajo pedido.',cert:true,verif:3,rating:4.8,resale:290,unit:'bolsa'},
+ {id:'c2',cat:'cafe',name:'Café especial Nariño, molido 340 g',sup:'Origen Nariño Café',city:'Pasto, Nariño',usd:5.20,kg:0.40,moq:120,lead:10,risk:'medio',why:'Capacidad de 600 bolsas al mes; pedidos grandes se dividen en dos envíos.',cert:true,verif:2,rating:4.6,resale:240,unit:'bolsa'},
+ {id:'c3',cat:'cafe',name:'Café verde Quindío, saco 35 kg',sup:'Cafetal La Cumbre',city:'Calarcá, Quindío',usd:210,kg:35.5,moq:2,lead:15,risk:'alto',why:'Café verde requiere certificado fitosanitario y requisitos de SENASICA; mayor riesgo de retención.',cert:true,verif:2,rating:4.5,resale:8900,unit:'saco'},
+ {id:'d1',cat:'denim',name:'Jean dama tiro alto, índigo rígido',sup:'Índigo Medellín Textil',city:'Medellín, Antioquia',usd:14.50,kg:0.65,moq:50,lead:18,risk:'bajo',why:'Exporta a Perú y Chile desde 2021; muestra física aprobada.',cert:true,verif:3,rating:4.7,resale:749,unit:'pieza'},
+ {id:'d2',cat:'denim',name:'Jean caballero slim stretch',sup:'Taller Itagüí Denim',city:'Itagüí, Antioquia',usd:12.90,kg:0.70,moq:60,lead:21,risk:'medio',why:'Usa tela importada de Asia: puede no cumplir la regla de origen y perder el arancel 0%.',cert:false,verif:2,rating:4.4,resale:649,unit:'pieza'},
+ {id:'d3',cat:'denim',name:'Chaqueta denim unisex',sup:'Denim Valle de Aburrá',city:'Bello, Antioquia',usd:19.80,kg:0.90,moq:30,lead:25,risk:'medio',why:'Tiempo de producción variable (18 a 32 días) en temporada alta.',cert:true,verif:2,rating:4.5,resale:990,unit:'pieza'},
+ {id:'f1',cat:'fajas',name:'Faja postparto, látex y algodón',sup:'Moldea Cali',city:'Cali, Valle del Cauca',usd:17.00,kg:0.35,moq:40,lead:12,risk:'bajo',why:'Proveedor con 9 años exportando; tabla de tallas MX validada.',cert:true,verif:3,rating:4.9,resale:1190,unit:'pieza'},
+ {id:'f2',cat:'fajas',name:'Body reductor sin costuras',sup:'Silueta Pereira',city:'Pereira, Risaralda',usd:11.40,kg:0.25,moq:60,lead:9,risk:'medio',why:'18% de devoluciones por talla en pedidos piloto: tallaje distinto al mexicano.',cert:true,verif:2,rating:4.3,resale:799,unit:'pieza'},
+ {id:'f3',cat:'fajas',name:'Chaleco moldeador deportivo',sup:'Contorno Bucaramanga',city:'Bucaramanga, Santander',usd:9.60,kg:0.30,moq:80,lead:14,risk:'alto',why:'Proveedor nuevo, sin historial de exportación ni certificado de origen.',cert:false,verif:1,rating:4.1,resale:590,unit:'pieza'},
+];
+const CAT = {cafe:{n:'Café',hs:'0901',tarifa:0.20,reg:'Etiquetado en español (NOM-051) para café tostado; café verde requiere certificado fitosanitario.'},
+             denim:{n:'Ropa denim',hs:'6203 / 6204',tarifa:0.35,reg:'Etiqueta de composición y talla en español (NOM-004-SE-2021). Requiere Padrón Sectorial Textil.'},
+             fajas:{n:'Fajas',hs:'6212',tarifa:0.35,reg:'Etiqueta de composición y talla en español (NOM-004-SE-2021). Requiere Padrón Sectorial Textil.'}};
+const MODES = {
+  aereo:{n:'Aéreo consolidado',d:'Bogotá → AICM/GDL',min:2800,kg:95,days:7,agente:3200},
+  courier:{n:'Courier puerta a puerta',d:'Incluye despacho simplificado',min:1200,kg:210,days:5,agente:0},
+  maritimo:{n:'Marítimo consolidado',d:'Buenaventura → Manzanillo',min:9500,kg:28,days:30,agente:3200},
+};
+const CITY = {gdl:{n:'Guadalajara',mile:650},cdmx:{n:'Ciudad de México',mile:450},mty:{n:'Monterrey',mile:900}};
+const PLANS = {gratis:{n:'Plan Básico',fee:0.07,mes:0},pro:{n:'Plan Importa Pro',fee:0.04,mes:690}};
+const IOR_FEE = 0.03, PAY_COST = 0.029, PAY_COST_V2 = 0.008, OPS_COST = 250, PRO_ORDERS = 2;
+
+/* ===== Ilustraciones de producto (SVG propio) ===== */
+const stitch='stroke="#E9B44C" stroke-width="1" stroke-dasharray="2 2" fill="none"';
+const bean=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="5" ry="7" fill="#5B3A24"/><path d="M0 -6 Q2 0 0 6" stroke="#2E1C10" stroke-width="1.2" fill="none"/></g>`;
+const jeans=(c,d,legs)=>`<rect x="38" y="8" width="44" height="9" rx="1" fill="${d}"/><path d="${legs}" fill="${c}" stroke="${d}" stroke-width="1.2"/><path d="M60 17 L60 38" ${stitch}/><path d="M42 20 Q48 28 54 20" ${stitch}/><path d="M66 20 Q72 28 78 20" ${stitch}/>${[44,60,76].map(x=>`<rect x="${x-1.5}" y="7" width="3" height="11" fill="${d}"/>`).join('')}<circle cx="60" cy="12.5" r="2" fill="#C9A24A"/>`;
+const ILL={
+ c1:`<path d="M38 22 L82 22 L87 92 L33 92 Z" fill="#C49A6C"/><rect x="38" y="12" width="44" height="12" fill="#A97F52"/><path d="M38 18 H82" stroke="#8C6640" stroke-width="1"/><rect x="43" y="42" width="34" height="32" rx="2" fill="#FFF8EE"/><text x="60" y="54" text-anchor="middle" font-size="7" font-weight="700" fill="#5B3A24" font-family="sans-serif">HUILA</text><text x="60" y="63" text-anchor="middle" font-size="4.5" fill="#5B3A24" font-family="sans-serif">EN GRANO · 500 g</text><path d="M50 68 H70" stroke="#C98A0B" stroke-width="1.5"/>${bean(22,84,-20)}${bean(98,80,25)}${bean(102,92,-10)}${bean(14,94,40)}`,
+ c2:`<path d="M42 26 L78 26 L82 92 L38 92 Z" fill="#2B2622"/><rect x="42" y="16" width="36" height="12" fill="#1C1815"/><circle cx="60" cy="58" r="15" fill="#C98A0B"/><text x="60" y="57" text-anchor="middle" font-size="6" font-weight="700" fill="#2B2622" font-family="sans-serif">NARIÑO</text><text x="60" y="64" text-anchor="middle" font-size="4" fill="#2B2622" font-family="sans-serif">MOLIDO 340 g</text><path d="M46 82 H74" stroke="#C98A0B" stroke-width="1"/><ellipse cx="98" cy="90" rx="12" ry="4" fill="#6B4A2B"/><ellipse cx="98" cy="88" rx="9" ry="3" fill="#3E2A18"/>`,
+ c3:`<path d="M28 22 Q60 10 92 22 L96 88 Q60 98 24 88 Z" fill="#CDB48A" stroke="#A88E62" stroke-width="1.2"/>${[30,38,46,54,62,70,78,86].map(y=>`<path d="M28 ${y} Q60 ${y-4} 94 ${y}" stroke="#B89C6E" stroke-width=".6" fill="none"/>`).join('')}<path d="M52 14 Q60 6 68 14" stroke="#8C6A3E" stroke-width="3" fill="none"/><circle cx="60" cy="56" r="19" fill="none" stroke="#6B4A2B" stroke-width="1.5"/><text x="60" y="53" text-anchor="middle" font-size="6" font-weight="700" fill="#6B4A2B" font-family="sans-serif">CAFÉ VERDE</text><text x="60" y="61" text-anchor="middle" font-size="5" fill="#6B4A2B" font-family="sans-serif">QUINDÍO · 35 kg</text>`,
+ d1:jeans('#3D5FA0','#26407A','M38 17 L82 17 L89 92 L67 92 L60 42 L53 92 L31 92 Z'),
+ d2:jeans('#22375F','#15243F','M38 17 L82 17 L80 92 L64 92 L60 42 L56 92 L40 92 Z'),
+ d3:`<path d="M30 24 L48 14 L60 22 L72 14 L90 24 L102 72 L89 75 L86 50 L86 92 L34 92 L34 50 L31 75 L18 72 Z" fill="#5C7DBA" stroke="#2F4F86" stroke-width="1.2"/><path d="M48 14 L60 34 L72 14 L66 12 L60 24 L54 12 Z" fill="#2F4F86"/><path d="M60 34 V92" stroke="#2F4F86" stroke-width="1.2"/>${[44,56,68,80].map(y=>`<circle cx="64" cy="${y}" r="1.8" fill="#C9A24A"/>`).join('')}<rect x="40" y="40" width="14" height="11" rx="1" fill="none" ${stitch}/><rect x="68" y="40" width="14" height="11" rx="1" fill="none" ${stitch}/><path d="M34 84 H86" ${stitch}/>`,
+ f1:`<path d="M52 6 L52 18 M68 6 L68 18" stroke="#B9827B" stroke-width="3"/><path d="M40 16 Q60 24 80 16 L84 50 Q78 70 82 92 L38 92 Q42 70 36 50 Z" fill="#E2B3AB" stroke="#B9827B" stroke-width="1.2"/>${[28,36,44,52,60,68,76,84].map(y=>`<path d="M57 ${y} H63" stroke="#8C4A55" stroke-width="1.4"/>`).join('')}<path d="M50 22 Q46 56 50 90 M70 22 Q74 56 70 90" stroke="#C99A93" stroke-width="1" fill="none"/>`,
+ f2:`<path d="M46 8 L52 8 Q60 24 68 8 L74 8 L80 48 Q78 62 70 70 L64 90 L56 90 L50 70 Q42 62 40 48 Z" fill="#C99A93" stroke="#A0716B" stroke-width="1.2"/><path d="M43 50 Q60 58 77 50" stroke="#A0716B" stroke-width="1" fill="none" stroke-dasharray="2 2"/><path d="M45 36 Q60 42 75 36" stroke="#A0716B" stroke-width=".8" fill="none"/>`,
+ f3:`<path d="M40 10 L52 10 Q60 26 68 10 L80 10 Q78 26 86 34 L84 90 L36 90 L34 34 Q42 26 40 10 Z" fill="#34343C" stroke="#1F1F25" stroke-width="1.2"/><path d="M60 24 V90" stroke="#9A9AA6" stroke-width="1.5" stroke-dasharray="1.5 1.5"/><path d="M36 60 Q60 66 84 60" stroke="#E58FA0" stroke-width="2" fill="none"/><path d="M40 10 Q42 26 34 34 M80 10 Q78 26 86 34" stroke="#E58FA0" stroke-width="1.5" fill="none"/>`,
+};
+const ill=id=>`<svg class="ill" viewBox="0 0 120 100" role="img" aria-label="Ilustración del producto">${ILL[id]}</svg>`;
+
+/* ===== Estado ===== */
+const S = {payv2:false,cat:'todos',sort:'costo',compare:['c1','c2'],pid:'d1',qty:80,mode:'aereo',city:'gdl',plan:'gratis',padron:true,sectorial:false,order:null,stage:0,red:false};
+
+const $ = s=>document.querySelector(s);
+const mxn = v=>'$'+Math.round(v).toLocaleString('es-MX');
+const mxn2 = v=>'$'+v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = v=>(v*100).toFixed(0)+'%';
+const prod = id=>P.find(p=>p.id===id);
+const textil = p=>p.cat!=='cafe';
+
+function landed(p,o={}){
+  const qty=Math.max(o.qty??p.moq,p.moq), mode=MODES[o.mode??'aereo'], city=CITY[o.city??'gdl'], plan=PLANS[o.plan??'gratis'];
+  const padron=o.padron??true, sectorial=o.sectorial??false;
+  const merch=p.usd*qty*TC;
+  const kg=p.kg*qty;
+  const flete=Math.max(mode.min,mode.kg*kg)+(mode===MODES.courier?0:city.mile);
+  const seguro=merch*0.005;
+  const va=merch+flete+seguro;
+  const arancel=p.cert?0:va*CAT[p.cat].tarifa;
+  const dta=va*0.008;
+  const iva=(va+arancel+dta)*0.16;
+  const agente=mode.agente;
+  const needIOR=!padron||(textil(p)&&!sectorial);
+  const ior=needIOR?merch*IOR_FEE:0;
+  const comision=merch*plan.fee;
+  const parts=[
+    {k:'Mercancía (FOB)',v:merch,c:'var(--accent)'},
+    {k:'Flete, seguro y última milla',v:flete+seguro,c:'#6C8BD6'},
+    {k:p.cert?'Arancel (0% con certificado de origen)':`Arancel ${pct(CAT[p.cat].tarifa)} (sin certificado)`,v:arancel,c:'var(--bad)'},
+    {k:'DTA (8 al millar)',v:dta,c:'#8A94A6'},
+    {k:'IVA de importación 16%',v:iva,c:'var(--gold)'},
+    {k:'Agente aduanal y prevalidación',v:agente,c:'#A7B0BE'},
+    {k:'Importador de registro CONEPA',v:ior,c:'#7B5EA7'},
+    {k:`Comisión CONEPA (${pct(plan.fee)})`,v:comision,c:'var(--ok)'},
+  ];
+  const total=parts.reduce((a,b)=>a+b.v,0);
+  const unit=total/qty, unitNoIva=(total-iva)/qty;
+  const margin=(p.resale-unitNoIva)/p.resale;
+  const days=p.lead+mode.days+2+(mode===MODES.courier?0:2);
+  return {qty,merch,flete,seguro,va,arancel,dta,iva,agente,ior,comision,parts,total,unit,unitNoIva,margin,days,needIOR,kg};
+}
+
+/* ===== Navegación ===== */
+const VIEWS=[['buscar','Buscar'],['comparar','Comparar'],['cotizar','Costo total'],['pedido','Pedido'],['seguimiento','Seguimiento']];
+function nav(){
+  const cur=view();
+  const html=VIEWS.map(([k,n],i)=>`<a href="#${k}" class="${k===cur?'on':''}"><span class="step">${i+1}</span>${n}${k==='comparar'&&S.compare.length?` <span class="badge">${S.compare.length}</span>`:''}</a>`).join('');
+  $('#tabsTop').innerHTML=html; $('#tabsBottom').innerHTML=html;
+}
+function view(){const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:'buscar'}
+function go(v){if(location.hash==='#'+v)render();else location.hash=v;window.scrollTo(0,0)}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+const riskPill=r=>`<span class="pill r-${r}">Riesgo ${r}</span>`;
+const verifPill=n=>`<span class="pill v">Verificado ${'●'.repeat(n)}${'○'.repeat(3-n)}</span>`;
+const certPill=c=>c?`<span class="pill cert-y">Certificado de origen ✓</span>`:`<span class="pill cert-n">Sin certificado de origen</span>`;
+
+/* ===== 1. Buscar ===== */
+function vBuscar(){
+  let list=P.filter(p=>S.cat==='todos'||p.cat===S.cat).map(p=>({p,l:landed(p)}));
+  const rk={bajo:0,medio:1,alto:2};
+  list.sort((a,b)=>S.sort==='costo'?a.l.unit-b.l.unit:S.sort==='entrega'?a.l.days-b.l.days:S.sort==='margen'?b.l.margin-a.l.margin:rk[a.p.risk]-rk[b.p.risk]);
+  return `
+  <section class="hero">
+    <div class="eyebrow">Hola, Boutique Alma</div>
+    <h1>Productos con origen.<br><em>Negocios sin fronteras.</em></h1>
+    <p>Compra directo a productores colombianos verificados y conoce el costo real puesto en tu tienda antes de pagar.</p>
+    <div class="hero-stats">
+      <div><b>92%</b><span>de los productos entra sin arancel</span><small>Alianza del Pacífico</small></div>
+      <div><b>US$1,156 M</b><span>exportó Colombia a México (ene–sep 2025)</span><small>DANE / Analdex, nov 2025</small></div>
+      <div><b>3</b><span>categorías: café, denim y fajas</span><small>Lanzamiento</small></div>
+    </div>
+  </section>
+  <div><div class="eyebrow">Paso 1 · Encontrar proveedor</div><h2>Proveedores colombianos verificados</h2>
+  <p class="lead">Precios con costo total estimado puesto en Guadalajara, al pedido mínimo y por avión. Marca hasta 3 para compararlos.</p></div>
+  <div class="panel">
+    <div class="chips" role="group" aria-label="Categoría">${[['todos','Todo'],['cafe','Café'],['denim','Ropa denim'],['fajas','Fajas']].map(([k,n])=>`<button class="chip ${S.cat===k?'on':''}" data-cat="${k}">${n}</button>`).join('')}</div>
+    <label class="row field" style="flex-direction:row;align-items:center">Ordenar por
+      <select id="sort">${[['costo','Menor costo puesto por unidad'],['margen','Mayor margen de reventa'],['entrega','Entrega más rápida'],['riesgo','Menor riesgo']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select></label>
+  </div>
+  <div class="grid">${list.map(({p,l})=>`
+    <article class="card ${S.compare.includes(p.id)?'sel':''}">
+      <div class="pimg sw-${p.cat}">${ill(p.id)}<span class="tag">${CAT[p.cat].n} · venta por mayoreo</span><span class="seal"><span>Origen<b>${p.city.split(', ')[1]}</b>Colombia</span></span></div>
+      <div><h3>${p.name}</h3><div class="sup">${p.sup} · ${p.city} · ★ ${p.rating}</div></div>
+      <div class="row" style="gap:6px">${verifPill(p.verif)}${riskPill(p.risk)}${certPill(p.cert)}</div>
+      <dl class="kv">
+        <dt>Precio FOB</dt><dd class="num">US$${p.usd.toFixed(2)} / ${p.unit}</dd>
+        <dt>Costo puesto (sin IVA)</dt><dd class="num"><b>${mxn2(l.unitNoIva)}</b></dd>
+        <dt>Margen vs. reventa ${mxn(p.resale)}</dt><dd class="num" style="color:${l.margin>=0.5?'var(--ok)':l.margin>=0.3?'var(--warn)':'var(--bad)'}">${pct(l.margin)}</dd>
+        <dt>Pedido mínimo</dt><dd class="num">${p.moq} ${p.unit}s</dd>
+        <dt>Llega en</dt><dd class="num">~${l.days} días</dd>
+      </dl>
+      <p class="sup">${p.why}</p>
+      <div class="cardfoot">
+        <button class="btn small ${S.compare.includes(p.id)?'':'ghost'}" data-cmp="${p.id}">${S.compare.includes(p.id)?'✓ En comparación':'Comparar'}</button>
+        <button class="btn small" data-quote="${p.id}">Cotizar</button>
+      </div>
+    </article>`).join('')}</div>`;
+}
+
+/* ===== 2. Comparar ===== */
+function vComparar(){
+  const ps=S.compare.map(prod);
+  if(!ps.length) return `<div><div class="eyebrow">Paso 2 · Comparar</div><h1>Comparador</h1></div><div class="panel empty">Aún no eliges proveedores. Vuelve a <a href="#buscar">Buscar</a> y toca “Comparar” en hasta 3 productos.</div>`;
+  const L=ps.map(p=>landed(p));
+  const rows=[
+    ['Proveedor',p=>p.sup,null],
+    ['Verificación',p=>verifPill(p.verif),null],
+    ['Precio FOB',p=>`US$${p.usd.toFixed(2)}`,null],
+    ['Costo puesto por unidad (sin IVA)',(p,l)=>mxn2(l.unitNoIva),(l)=>-l.unitNoIva],
+    ['IVA a pagar en aduana por unidad',(p,l)=>mxn2(l.iva/l.qty),null],
+    ['Precio de reventa de referencia',p=>mxn(p.resale),null],
+    ['Margen bruto de reventa',(p,l)=>pct(l.margin),(l)=>l.margin],
+    ['Pedido mínimo',p=>`${p.moq} ${p.unit}s`,null],
+    ['Inversión al pedido mínimo (con IVA)',(p,l)=>mxn(l.total),(l)=>-l.total],
+    ['Entrega estimada',(p,l)=>`${l.days} días`,(l)=>-l.days],
+    ['Arancel',p=>p.cert?'0% (TLC / Alianza del Pacífico)':`${pct(CAT[p.cat].tarifa)} sin certificado`,null],
+    ['Riesgo logístico',p=>riskPill(p.risk),null],
+  ];
+  return `
+  <div><div class="eyebrow">Paso 2 · Comparar</div><h1>Comparador de proveedores</h1>
+  <p class="lead">Mismo supuesto para todos: pedido mínimo, envío aéreo consolidado a Guadalajara. Verde marca el mejor valor de cada fila.</p></div>
+  <div class="panel"><div class="scroll"><table>
+    <thead><tr><th></th>${ps.map(p=>`<th><span class="pimg thumb sw-${p.cat}">${ill(p.id)}</span>${p.name}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([n,f,score])=>{
+      let best=-1; if(score&&ps.length>1){const sc=L.map(score);best=sc.indexOf(Math.max(...sc));}
+      return `<tr><td>${n}</td>${ps.map((p,i)=>`<td class="${i===best?'best':''}">${f(p,L[i])}</td>`).join('')}</tr>`}).join('')}
+    <tr><td></td>${ps.map(p=>`<td><button class="btn small" data-quote="${p.id}">Cotizar este</button></td>`).join('')}</tr>
+    </tbody></table></div></div>
+  ${ps.map(p=>`<div class="note"><b>${p.sup}:</b> ${p.why}</div>`).filter((x,i)=>ps[i].risk!=='bajo').join('')}`;
+}
+
+/* ===== 3. Cotizar ===== */
+function vCotizar(){
+  const p=prod(S.pid); if(S.qty<p.moq)S.qty=p.moq;
+  const l=landed(p,S);
+  return `
+  <div class="cq-head"><div class="pimg sw-${p.cat}">${ill(p.id)}</div><div><div class="eyebrow">Paso 3 · Costo total puesto en México</div><h1>${p.name}</h1>
+  <p class="lead">${p.sup} · ${p.city}. Partida arancelaria ${CAT[p.cat].hs}.</p></div></div>
+  <div class="two">
+    <div class="panel">
+      <h2>Tu pedido</h2>
+      <label class="field">Producto<select id="pid">${P.map(x=>`<option value="${x.id}" ${x.id===S.pid?'selected':''}>${x.name} · ${x.sup}</option>`).join('')}</select></label>
+      <div class="row">
+        <label class="field" style="flex:1">Cantidad (mín. ${p.moq})<input id="qty" type="number" min="${p.moq}" step="10" value="${S.qty}"></label>
+        <label class="field" style="flex:1">Entregar en<select id="city">${Object.entries(CITY).map(([k,c])=>`<option value="${k}" ${S.city===k?'selected':''}>${c.n}</option>`).join('')}</select></label>
+      </div>
+      <div class="field">Envío</div>
+      ${Object.entries(MODES).map(([k,m])=>`<label class="opt ${S.mode===k?'on':''}"><input type="radio" name="mode" value="${k}" ${S.mode===k?'checked':''}><span><b>${m.n}</b> · ~${m.days} días<small>${m.d}</small></span></label>`).join('')}
+      <div class="field">Tu situación fiscal</div>
+      <label class="toggle"><input type="checkbox" id="padron" ${S.padron?'checked':''}> Estoy inscrita en el Padrón de Importadores (SAT)</label>
+      ${textil(p)?`<label class="toggle"><input type="checkbox" id="sectorial" ${S.sectorial?'checked':''}> Tengo Padrón Sectorial Textil y Confección</label>`:''}
+    </div>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><span class="eyebrow">Costo por ${p.unit} (sin IVA)</span><span class="big num">${mxn2(l.unitNoIva)}</span></div>
+        <div class="stat"><span class="eyebrow">Margen de reventa</span><span class="big num" style="color:${l.margin>=0.5?'var(--ok)':l.margin>=0.3?'var(--warn)':'var(--bad)'}">${pct(l.margin)}</span><span class="eyebrow">vs. ${mxn(p.resale)} en tienda</span></div>
+      </div>
+      <div class="bars" aria-hidden="true">${l.parts.filter(x=>x.v>0).map(x=>`<span style="width:${x.v/l.total*100}%;background:${x.c}"></span>`).join('')}</div>
+      <div class="legend">${l.parts.map(x=>`<div><i style="background:${x.c}"></i><span>${x.k}</span><span class="num">${mxn(x.v)}</span></div>`).join('')}
+        <div class="tot"><i></i><span>Total a pagar (${l.qty} ${p.unit}s, ${l.kg.toFixed(0)} kg)</span><span class="num">${mxn(l.total)}</span></div></div>
+      <p class="sup" style="font-size:.8rem;color:var(--muted)">El IVA de importación (${mxn(l.iva)}) se paga en aduana y es acreditable si facturas con IVA. Llega en ~${l.days} días: ${p.lead} de producción + tránsito + aduana.</p>
+      ${p.cert?`<div class="note ok">Arancel 0%: el proveedor emite certificado de origen (TLC México–Colombia / Alianza del Pacífico).</div>`:`<div class="note bad">Sin certificado de origen pagas arancel general (${pct(CAT[p.cat].tarifa)} ilustrativo): ${mxn(l.arancel)} extra en este pedido.</div>`}
+      ${l.needIOR?`<div class="note">${!S.padron?'No estás en el Padrón de Importadores':'Este producto exige Padrón Sectorial Textil'}: CONEPA importa a su nombre como importador de registro y te factura en México (cargo ${pct(IOR_FEE)}).</div>`:''}
+      <div class="note info">${CAT[p.cat].reg}</div>
+      <button class="btn" id="toOrder">Continuar al pedido</button>
+    </div>
+  </div>
+  <p class="sup" style="font-size:.78rem;color:var(--muted)">Tipo de cambio sintético US$1 = ${mxn2(TC)}. Tasas, fletes y aranceles sin certificado son ilustrativos; la fracción exacta se valida con agente aduanal antes de confirmar.</p>`;
+}
+
+/* ===== 4. Pedido ===== */
+function vPedido(){
+  const p=prod(S.pid), l=landed(p,S), plan=PLANS[S.plan];
+  const docs=[
+    ['y','Factura comercial y lista de empaque','La emite el proveedor; CONEPA revisa que coincidan con el pedido.','Proveedor'],
+    [p.cert?'y':'x','Certificado de origen (TLC / Alianza del Pacífico)',p.cert?'Lo emite el proveedor; sin él se pierde el arancel 0%.':'Este proveedor no lo tiene: pagarás arancel general.','Proveedor'],
+    ['y','Declaración de exportación (DIAN, Colombia)','Agente de carga en Colombia.','CONEPA logística'],
+    ['y','Guía aérea o conocimiento de embarque','Se genera al recolectar la carga.','CONEPA logística'],
+    [S.padron?'y':'n','Padrón de Importadores (SAT)',S.padron?'Registrado.':'Lo cubre CONEPA como importador de registro.','Tú / CONEPA'],
+    ...(textil(p)?[[S.sectorial?'y':'n','Padrón Sectorial Textil',S.sectorial?'Registrado.':'Lo cubre CONEPA como importador de registro.','Tú / CONEPA']]:[]),
+    ['y','Encargo conferido al agente aduanal y pedimento','Firma electrónica (e.firma) de quien importa.','Agente aduanal'],
+    ['n','Etiquetas en español (NOM)',textil(p)?'NOM-004: composición, talla, país de origen. El proveedor las cose antes de enviar.':'NOM-051 para café tostado. El proveedor imprime la etiqueta.','Proveedor'],
+  ];
+  // Economía de CONEPA en este pedido
+  const ingresoCom=l.comision, ingresoIOR=l.ior, ingresoSub=plan.mes/PRO_ORDERS;
+  const ingresos=ingresoCom+ingresoIOR+ingresoSub;
+  const baseGar=S.payv2?(l.merch+l.comision+l.ior):l.total;
+  const costoPago=baseGar*(S.payv2?PAY_COST_V2:PAY_COST), costoOps=OPS_COST;
+  const contrib=ingresos-costoPago-costoOps;
+  return `
+  <div><div class="eyebrow">Paso 4 · Confirmar pedido</div><h1>Pedido a ${p.sup}</h1>
+  <p class="lead">${l.qty} ${p.unit}s de ${p.name.toLowerCase()} · ${MODES[S.mode].n} a ${CITY[S.city].n}</p></div>
+  <div class="two">
+    <div class="panel">
+      <h2>Elige tu plan</h2>
+      ${Object.entries(PLANS).map(([k,pl])=>{const lx=landed(p,{...S,plan:k});return `<label class="opt ${S.plan===k?'on':''}"><input type="radio" name="plan" value="${k}" ${S.plan===k?'checked':''}><span><b>${pl.n}</b> · comisión ${pct(pl.fee)}${pl.mes?` + ${mxn(pl.mes)}/mes`:''}<small>${k==='pro'?'Búsqueda avanzada, alertas de costo, asesoría aduanal y fiscal.':'Catálogo verificado, cotizador y seguimiento.'} Este pedido: <b class="num">${mxn(lx.total)}</b></small></span></label>`}).join('')}
+      <div class="note info"><b>Pago protegido.</b> Pagas a CONEPA; el dinero se libera al proveedor cuando confirmas que recibiste la mercancía completa.</div>
+      <div class="legend">
+        <div><i></i><span>Mercancía + logística + impuestos</span><span class="num">${mxn(l.total-l.comision-l.ior)}</span></div>
+        <div><i></i><span>Servicios CONEPA</span><span class="num">${mxn(l.comision+l.ior)}</span></div>
+        <div class="tot"><i></i><span>Total</span><span class="num">${mxn(l.total)}</span></div>
+      </div>
+      <button class="btn" id="confirm">Confirmar y pagar (simulado)</button>
+    </div>
+    <div class="panel">
+      <h2>Documentos para importar</h2>
+      <div class="docs">${docs.map(([s,n,d,w])=>`<div class="doc"><span class="dot ${s}">${s==='y'?'✓':s==='n'?'!':'✕'}</span><span>${n}<small>${d}</small></span><span class="pill v">${w}</span></div>`).join('')}</div>
+    </div>
+  </div>
+  <details class="panel">
+    <summary><b>Vista del consejo: cuánto gana CONEPA en este pedido</b></summary>
+    <div class="legend">
+      <div><i style="background:var(--ok)"></i><span>Comisión (${pct(plan.fee)} de la mercancía)</span><span class="num">${mxn(ingresoCom)}</span></div>
+      <div><i style="background:#7B5EA7"></i><span>Servicio de importador de registro</span><span class="num">${mxn(ingresoIOR)}</span></div>
+      <div><i style="background:var(--accent)"></i><span>Suscripción prorrateada (${PRO_ORDERS} pedidos al mes)</span><span class="num">${mxn(ingresoSub)}</span></div>
+      <div class="tot"><i></i><span>Ingreso CONEPA</span><span class="num">${mxn(ingresos)}</span></div>
+      <label class="toggle" style="margin:6px 0 10px"><input type="checkbox" id="payv2" ${S.payv2?'checked':''}> Diseño v2: garantía solo sobre mercancía + servicios (SPEI vía tercero autorizado); impuestos y flete se pagan directo en el pedimento</label>
+      <div><i style="background:var(--bad)"></i><span>Costo de procesar el pago (${S.payv2?(PAY_COST_V2*100).toFixed(1)+'% de mercancía + servicios':(PAY_COST*100).toFixed(1)+'% del total cobrado'})</span><span class="num">−${mxn(costoPago)}</span></div>
+      <div><i style="background:var(--bad)"></i><span>Verificación y soporte por pedido</span><span class="num">−${mxn(costoOps)}</span></div>
+      <div class="tot"><i></i><span>Contribución por pedido</span><span class="num" style="color:${contrib>0?'var(--ok)':'var(--bad)'}">${mxn(contrib)} (${pct(contrib/l.total)} del GMV)</span></div>
+    </div>
+    <p class="sup" style="font-size:.82rem;color:var(--muted)">${S.payv2?'Diseño v2: CONEPA no custodia fondos; un tercero autorizado (IFPE o banco) retiene solo mercancía y servicios. El IVA, el DTA y el flete se pagan directo al agente aduanal y al transportista.':'Diseño v1: como CONEPA cobra el total con IVA para retenerlo en garantía, el costo de procesamiento se calcula sobre todo el monto, no solo sobre la comisión. Activa el diseño v2 para ver el cambio que nos enseñó este prototipo.'}</p>
+  </details>`;
+}
+
+/* ===== 5. Seguimiento ===== */
+function stages(o){
+  const p=prod(o.pid), m=MODES[o.mode];
+  return [
+    {n:'Pedido confirmado y pago en garantía',w:'CONEPA',d:0,tip:'Tu dinero queda retenido. El proveedor recibe la orden de compra y confirma fecha de producción.'},
+    {n:'En producción',w:p.sup,d:Math.round(p.lead*0.7),tip:`Producción de ${p.lead} días. Te avisamos si el proveedor reporta retraso.`},
+    {n:'Inspección de calidad en origen',w:'Inspector CONEPA',d:p.lead,tip:textil(p)?'Revisamos tallas contra la tabla mexicana, costuras y etiquetas NOM-004 con fotos.':'Revisamos lote, fecha de tueste y etiqueta NOM-051 con fotos.'},
+    {n:'Exportación desde Colombia',w:'Agente de carga',d:p.lead+1,tip:'Declaración de exportación ante la DIAN y certificado de origen anexado a la guía.'},
+    {n:`En tránsito (${m.n.toLowerCase()})`,w:'Transportista',d:p.lead+2,tip:'Número de guía activo. Siguiente punto de control: llegada a aduana mexicana.'},
+    {n:'Despacho aduanal en México',w:'Agente aduanal',d:p.lead+1+m.days,tip:o.red?'Semáforo rojo: reconocimiento aduanero. La autoridad revisa físicamente la carga; suma 1 a 2 días. Tu agente ya tiene la factura, el certificado de origen y las fichas técnicas.':'Se paga el pedimento (IVA y DTA). Si el semáforo sale verde, la carga se libera el mismo día.',alert:o.red},
+    {n:`Entrega en ${CITY[o.city].n}`,w:'Paquetería',d:p.lead+3+m.days+(o.red?2:0),tip:'Revisa piezas contra la lista de empaque. Tienes 72 horas para reportar faltantes.'},
+    {n:'Pago liberado al proveedor',w:'CONEPA',d:p.lead+4+m.days+(o.red?2:0),tip:'Confirmaste la recepción. Recibes la factura mexicana para acreditar el IVA.'},
+  ];
+}
+function vSeguimiento(){
+  const o=S.order||{pid:'f1',qty:60,mode:'aereo',city:'gdl',plan:'gratis',folio:'CNP-2611-0042',start:new Date(),demo:true,red:S.red};
+  o.red=S.red;
+  const p=prod(o.pid), st=stages(o), f=d=>{const x=new Date(o.start);x.setDate(x.getDate()+d);return x.toLocaleDateString('es-MX',{day:'numeric',month:'short'})};
+  return `
+  <div><div class="eyebrow">Paso 5 · Seguimiento</div><h1>Pedido ${o.folio}</h1>
+  <p class="lead">${o.qty} ${p.unit}s · ${p.name} · ${p.sup}${o.demo?' (pedido de ejemplo)':''}</p></div>
+  <div class="panel">
+    <div class="row">
+      <button class="btn small" id="adv" ${S.stage>=st.length-1?'disabled':''}>Avanzar etapa (demo)</button>
+      <button class="btn small ghost" id="reset">Reiniciar</button>
+      <label class="toggle"><input type="checkbox" id="red" ${S.red?'checked':''}> Simular semáforo rojo en aduana</label>
+    </div>
+    <div class="tl">${st.map((s,i)=>{const cls=i<S.stage?'done':i===S.stage?(s.alert?'alert':'now'):'';return `
+      <div class="st ${cls}"><div class="mk">${i<S.stage?'✓':i+1}</div><div class="body">
+        <h3>${s.n}</h3><div class="meta">${s.w} · ${i<=S.stage?'':'estimado '}${f(s.d)}</div>
+        <div class="tip">${s.tip}</div></div></div>`}).join('')}</div>
+  </div>`;
+}
+
+/* ===== Render y eventos ===== */
+const LOGO=`<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M6 20C11 5 29 5 34 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="6" cy="21" r="5" fill="var(--gold)"/><circle cx="34" cy="21" r="5" fill="var(--accent)"/></svg>`;
+$('#brand').innerHTML=LOGO+`<span class="wm">CONEPA<small>Colombia → México</small></span>`;
+function render(){
+  nav();
+  const v=view();
+  $('#app').innerHTML={buscar:vBuscar,comparar:vComparar,cotizar:vCotizar,pedido:vPedido,seguimiento:vSeguimiento}[v]()+`<div class="brandfoot">${LOGO}<span><b>CONEPA</b> · Productos con origen. Negocios sin fronteras.</span></div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(t.dataset.cat){S.cat=t.dataset.cat;render();}
+  else if(t.dataset.cmp){const id=t.dataset.cmp,i=S.compare.indexOf(id);
+    if(i>=0)S.compare.splice(i,1);else if(S.compare.length>=3)toast('Máximo 3 proveedores en el comparador');else S.compare.push(id);render();}
+  else if(t.dataset.quote){S.pid=t.dataset.quote;S.qty=prod(S.pid).moq;go('cotizar');}
+  else if(t.id==='toOrder')go('pedido');
+  else if(t.id==='confirm'){S.order={pid:S.pid,qty:Math.max(S.qty,prod(S.pid).moq),mode:S.mode,city:S.city,plan:S.plan,folio:'CNP-'+String(Date.now()).slice(-6),start:new Date()};S.stage=0;S.red=false;toast('Pedido confirmado. Tu pago queda protegido por CONEPA.');go('seguimiento');}
+  else if(t.id==='adv'){S.stage++;render();}
+  else if(t.id==='reset'){S.stage=0;S.red=false;render();}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='sort')S.sort=t.value;
+  else if(t.id==='pid'){S.pid=t.value;S.qty=prod(S.pid).moq;}
+  else if(t.id==='qty')S.qty=Math.max(+t.value||0,prod(S.pid).moq);
+  else if(t.id==='city')S.city=t.value;
+  else if(t.name==='mode')S.mode=t.value;
+  else if(t.name==='plan')S.plan=t.value;
+  else if(t.id==='padron')S.padron=t.checked;
+  else if(t.id==='sectorial')S.sectorial=t.checked;
+  else if(t.id==='red')S.red=t.checked;
+  else if(t.id==='payv2'){S.payv2=t.checked;render();const d=document.querySelector('details.panel');if(d)d.open=true;return;}
+  else return;
+  render();
+});
+render();
+</script>
