@@ -601,7 +601,8 @@ function view(){const h=location.hash.slice(1);return ALL.includes(h)?h:'buscar'
 function nav(){const cur=view();$('#steps').innerHTML=VIEWS.map(([k,n],i)=>`<a href="#${k}" class="${k===cur?'on':''}"><svg class="ic" viewBox="0 0 24 24">${NAVIC[k]}</svg><i>${i+1}</i>${n}${k==='comparar'&&S.compare.length?` (${S.compare.length})`:''}</a>`).join('');}
 function go(v){if(location.hash==='#'+v)render();else location.hash=v;window.scrollTo(0,0)}
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+function toSec(id){requestAnimationFrame(()=>{const e=document.getElementById(id);if(!e)return;const h=($('.top')||{offsetHeight:0}).offsetHeight;window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-h-8,behavior:'smooth'});});}
+window.addEventListener('hashchange',()=>{const hh=location.hash.slice(1);if(hh&&!ALL.includes(hh))return;render();window.scrollTo(0,0);if(S.toList){S.toList=false;toSec('lista');}});
 
 const riskPill=r=>`<span class="pill ${r==='bajo'?'p-ok':r==='medio'?'p-warn':'p-bad'}">Riesgo ${r}</span>`;
 const verifPill=n=>n>=3?`<span class="pill p-brand">${ICON.check} Verificado</span>`:n===2?`<span class="pill p-brand">Verificación parcial</span>`:`<span class="pill p-bad">Sin verificar</span>`;
@@ -654,7 +655,7 @@ function vBuscar(){
       <button class="shop" data-sup="${n}"><div class="ph">${photo(p.id,2)}</div><div class="who">${av(n)}<span><b>${n}</b><small>${p.city.split(',')[0]} · <span class="stars">★ ${p.rating}</span></small></span></div></button>`}).join('')}</div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="lista">
     <div class="sec-h">
       <h2>${S.cat==='todos'?'Para tu tienda':CAT[S.cat].n}</h2>
       <select id="sort" aria-label="Ordenar">${[['costo','Menor costo'],['margen','Mayor margen'],['entrega','Llega antes'],['riesgo','Menor riesgo']].map(([k,n])=>`<option value="${k}" ${S.sort===k?'selected':''}>${n}</option>`).join('')}</select>
@@ -882,8 +883,10 @@ function render(){
   $('#app').innerHTML={buscar:vBuscar,comparar:vComparar,cotizar:vCotizar,pedido:vPedido,seguimiento:vSeguimiento,taller:vTaller}[v]()+`<div class="foot">${LOGO}<span><b>CONEPA</b> · Productos con origen. Negocios sin fronteras. · Prototipo con datos sintéticos</span></div>`;
 }
 document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a){const id=a.getAttribute('href').slice(1);if(id&&!ALL.includes(id)){e.preventDefault();if(view()!=='buscar'){location.hash='buscar';setTimeout(()=>toSec(id),60);}else toSec(id);return;}}
   const t=e.target.closest('button'); if(!t)return;
-  if(t.dataset.cat){S.cat=t.dataset.cat;if(view()!=='buscar')go('buscar');else render();}
+  if(t.dataset.cat){S.cat=t.dataset.cat;if(view()!=='buscar'){S.toList=true;go('buscar');}else{render();toSec('lista');}}
   else if(t.dataset.sup){S.sup=t.dataset.sup;go('taller');}
   else if(t.dataset.fav){const i=S.fav.indexOf(t.dataset.fav);i>=0?S.fav.splice(i,1):S.fav.push(t.dataset.fav);render();}
   else if(t.dataset.cmp){const id=t.dataset.cmp,i=S.compare.indexOf(id);
